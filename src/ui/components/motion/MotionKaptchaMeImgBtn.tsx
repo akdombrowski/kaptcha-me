@@ -40,7 +40,7 @@ export const KaptchaMeImgBtn = forwardRef(
       console.log();
       btnEl.form?.requestSubmit(event.currentTarget as HTMLElement);
       console.log();
-      console.log("handleClick");
+      console.log("MotionKaptchaMeImgBtn -> handleClick");
       console.log();
     };
 
@@ -57,7 +57,7 @@ export const KaptchaMeImgBtn = forwardRef(
       >
         <ButtonBase
           id={props.id}
-          name={`chooze-me-${id}`}
+          name="challenge"
           value={value}
           className="btn"
           sx={{
@@ -68,18 +68,20 @@ export const KaptchaMeImgBtn = forwardRef(
           type="submit"
         >
           <Box width="100%" height="100%" position="relative">
-            <Image
-              src={props.src}
-              alt="kaptcha-me option"
-              sizes="35vw"
-              quality={100}
-              priority={false}
-              fill
-              style={{
-                objectFit: "contain",
-                overflow: "hidden",
-              }}
-            />
+            {props.src && (
+              <Image
+                src={props.src}
+                alt="kaptcha-me option"
+                sizes="35vw"
+                quality={100}
+                priority={false}
+                fill
+                style={{
+                  objectFit: "contain",
+                  overflow: "hidden",
+                }}
+              />
+            )}
           </Box>
         </ButtonBase>
       </Box>
@@ -87,7 +89,7 @@ export const KaptchaMeImgBtn = forwardRef(
   },
 );
 
-export const MotionKaptchaMeImgBtn = motion(KaptchaMeImgBtn, {
+export const MotionKaptchaMeImgBtn = motion.create(KaptchaMeImgBtn, {
   forwardMotionProps: true,
 });
 

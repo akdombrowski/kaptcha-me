@@ -1,4 +1,7 @@
-ignoredBuiltDependencies:
-  - esbuild
-  - sharp
-  - supabase
+allowBuilds:
+  esbuild: true
+  sharp: true
+overrides:
+  source-map-js: ">=1.2.2"
+  yaml: ">=1.10.3"
+  baseline-browser-mapping: ">=2.11.0"

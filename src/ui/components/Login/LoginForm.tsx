@@ -2,41 +2,39 @@
 
 import "client-only";
 
-import { FormEvent } from "react";
-
+import { useState } from "react";
+import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
 import Stack from "@mui/material/Stack";
-import Link from "next/link";
 import Typography from "@mui/material/Typography";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Avatar from "@mui/material/Avatar";
 import Paper from "@mui/material/Paper";
 import { useTheme, alpha } from "@mui/material/styles";
 
-import DifficultyRadioBtnGroup from "@/components/Login/DifficultyRadioBtnGroup";
 import DifficultySlider from "@/components/Login/DifficultySlider";
 
 import loginFormSubmit from "@/actions/loginFormSubmit";
 import { useRouter } from "next/navigation";
 
-const DEBUG = true;
-
 export default function LoginForm(props) {
+  const [error, setError] = useState("");
   const theme = useTheme();
   const router = useRouter();
   const handleSubmit = async (data: FormData) => {
-    const numOptionsStr = data.get("numOptions")?.toString();
-    const imgSizeStr = data.get("imgSize")?.toString();
-    const numOptions = numOptionsStr ? Number.parseInt(numOptionsStr) : 0;
-    const imgSize = imgSizeStr ? Number.parseInt(imgSizeStr) : 0;
-    const theme = "racing";
-
-    const renderings = await loginFormSubmit(data);
+    setError("");
+    const result = await loginFormSubmit(data);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
 
     if (window) {
-      window.sessionStorage.setItem("renderings", JSON.stringify(renderings));
+      window.sessionStorage.setItem(
+        "renderings",
+        JSON.stringify(result.renderings),
+      );
     }
 
     router.push("/kaptchame");
@@ -84,52 +82,17 @@ export default function LoginForm(props) {
             <LockOutlinedIcon fontSize="small" />
           </Avatar>
           <Typography component="h1" variant="h3">
-            Sign in
+            Bot challenge
           </Typography>
-        </Stack>
-        <Stack spacing={0} my={1}>
-          <TextField
-            id="email"
-            size="small"
-            color="primary"
-            margin="normal"
-            name="email"
-            label="Email"
-            type="email"
-            autoComplete="email"
-            sx={{ my: 0 }}
-            fullWidth
-            required
-          />
-          <TextField
-            id="password"
-            size="small"
-            color="primary"
-            margin="normal"
-            fullWidth
-            name="password"
-            label="Password"
-            type="password"
-            autoComplete="current-password"
-            sx={{ mt: 1, mb: 0 }}
-          />
         </Stack>
         <Box mt={1}>
           <DifficultySlider formID="loginForm" />
         </Box>
         <Stack spacing={1} my={1}>
+          {error && <Alert severity="error">{error}</Alert>}
           <Button fullWidth type="submit" variant="contained" color="primary">
-            Login
+            Start challenge
           </Button>
-          <Link href="/kaptchame">
-            <Typography
-              variant="body2"
-              color={theme.palette.text.primary}
-              fontWeight="light"
-            >
-              Create an account?
-            </Typography>
-          </Link>
         </Stack>
       </Stack>
     </Stack>

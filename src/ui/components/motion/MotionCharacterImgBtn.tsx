@@ -1,29 +1,22 @@
 import "client-only";
 
 // react
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 // kaptcha-me
 import MotionKaptchaMeImgBtn from "@/components/motion/MotionKaptchaMeImgBtn";
 // framer-motion
-import { useAnimate, useMotionValue } from "framer-motion";
+import { useAnimationFrame, useMotionValue } from "framer-motion";
 
 // Interfaces and Types
 import { IContainerSize } from "@/kaptchame/bd/BotDetection";
 import type { FormEvent, SyntheticEvent } from "react";
 import type { ButtonProps } from "@mui/material";
-import type {
-  AnimationPlaybackControls,
-  DOMSegmentWithTransition,
-  BezierDefinition,
-  MotionProps,
-  MotionValue,
-} from "framer-motion";
+import type { MotionProps, MotionValue } from "framer-motion";
 import { StaticImageData } from "next/image";
 
 export interface CharacterImgBtnProps extends MotionProps {
   id: string;
   src: string | StaticImageData;
-  duration: number;
   containerSize: IContainerSize;
   formAction?:
     | ((event: SyntheticEvent, data: any) => void)
@@ -64,8 +57,7 @@ export interface CharacterImgBtnProps extends MotionProps {
 export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
   const {
     id,
-    duration,
-    delay,
+    delay = 0,
     width,
     height,
     src,
@@ -75,18 +67,13 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
     value,
     top,
   } = props;
-  const [scope, animate] = useAnimate();
-  const [dir, setDir] = useState("start");
-  const [slowdown, setSlowdown] = useState((1 / duration) * 0.01);
-  const type = "tween";
-  const ease: BezierDefinition = [
-    0.0 + Math.random() * 0.001,
-    0.1 + Math.random() * 0.1,
-    0.9 + Math.random() * 0.05,
-    0.8 - Math.random() * 0.1,
-  ];
-  const turnAroundDur = 1 - ((duration + slowdown) / (duration + slowdown + 1)) * 0.15;
-  let animateControls: AnimationPlaybackControls;
+  const [speed] = useState(() => {
+    // Six independent draws make a bounded, roughly bell-shaped spread.
+    let total = 0;
+    for (let i = 0; i < 6; i++) total += Math.random();
+    return 50 + (total / 6) * 140;
+  });
+  const direction = useRef(1);
 
   const getDims = () => {
     let imgWidth, imgHeight;
@@ -103,112 +90,39 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
     return { imgWidth, imgHeight };
   };
   const { imgWidth, imgHeight } = getDims();
-  const x = useMotionValue(0 - imgWidth);
+  const x = useMotionValue(-imgWidth);
+  const scaleX = useMotionValue(1);
 
-  const seqR: DOMSegmentWithTransition[] = [
-    [
-      // x,
-      scope.current,
-      { scaleX: 1 },
-      {
-        duration: turnAroundDur,
-      },
-    ],
-    [
-      // x,
-      scope.current,
-      { x: containerSize.width },
-      {
-        type,
-        ease,
-        duration: duration + slowdown,
-        // at: "+1",
-      },
-    ],
-  ];
-
-  const seqL: DOMSegmentWithTransition[] = [
-    [
-      scope.current,
-      // x,
-      { scaleX: -1 },
-      {
-        duration: turnAroundDur,
-      },
-    ],
-    [
-      scope.current,
-      // x,
-      { x: 0 - imgWidth },
-      {
-        type,
-        ease,
-        duration: duration + slowdown,
-        // at: "+1",
-      },
-    ],
-  ];
-
-  // Run an animation in one direction and switch to the opposite direction
-  // animation when complete
-  useEffect(() => {
-    if (dir !== "start") {
-      setSlowdown((slowdown) => slowdown * ((1 / duration) * 0.01));
-      if (dir === "right") {
-        animateControls = animate(seqR);
-      } else if (dir === "left") {
-        animateControls = animate(seqL);
-      }
-
-      animateControls.then(() => {
-        setDir((dir) => (dir === "right" ? "left" : "right"));
-      });
-
-      return () => animateControls.stop();
+  useAnimationFrame((elapsed, delta) => {
+    const left = -imgWidth;
+    const right = containerSize.width;
+    if (elapsed < delay * 1000 || right <= 0) {
+      x.set(left);
+      return;
     }
-  }, [dir]);
 
-  // On initial render, start animation with delay to wait for countdown
-  useEffect(() => {
-    if (dir === "start") {
-      animateControls = animate(
-        scope.current,
-        // x,
-        { x: containerSize.width },
-        {
-          type,
-          ease,
-          delay,
-          duration: duration + slowdown,
-        },
-      );
-
-      animateControls.then(() => {
-        setDir("left");
-      });
-
-      return () => animateControls.stop();
+    // Move in CSS pixels per second. Resizing only changes the turn points.
+    const step = (speed * delta) / 1000;
+    const current = Math.max(left, Math.min(right, x.get()));
+    let next = current + step * direction.current;
+    if (next >= right || next <= left) {
+      direction.current = next >= right ? -1 : 1;
+      scaleX.set(direction.current);
+      next = Math.max(left, Math.min(right, next));
     }
-  }, []);
-
-  // useMotionValueEvent(x, "animationComplete", () => {
-  //   console.log(id, "", "animationComplete");
-  // });
-
-  // useMotionValueEvent(x, "change", (currentX) => {
-  // });
+    x.set(next);
+  });
 
   return (
     <MotionKaptchaMeImgBtn
       id={id}
       formID={formID}
-      ref={scope}
       width={imgWidth}
       height={imgHeight}
       src={src}
       value={value}
       top={top}
-      style={{ x }}
+      style={{ x, scaleX }}
       aspectRatio={aspectRatio}
       whileHover={{
         scale: 3,
