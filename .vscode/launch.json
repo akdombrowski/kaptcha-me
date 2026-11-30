@@ -1,49 +1,123 @@
 {
+  /**
+  * Config for Debugging NextJS
+  */
   // Use IntelliSense to learn about possible attributes.
   // Hover to view descriptions of existing attributes.
   // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "yarn dev",
-      "request": "launch",
-      "runtimeArgs": [
-        "dev",
-      ],
-      "runtimeExecutable": "yarn",
-      "skipFiles": [
-        "<node_internals>/**",
-        ".yarn/**",
-        ".vercel/**"
-      ],
-      "type": "node",
-      "console": "integratedTerminal",
-      "serverReadyAction": {
-        "action": "debugWithChrome",
-        "pattern": "  - Local:\\s+(http://[0-9]+.[0-9]+.[0-9]+.[0-9]+:[0-9]+)",
-        "uriFormat": "%s",
-        "webRoot": "${workspaceFolder}/.next/server",
-        "killOnServerStop": true
-      }
-    },
-    {
-      "name": "Launch Chrome",
-      "request": "launch",
+      "name": "Attach to Chrome",
+      "port": 9222,
+      "request": "attach",
       "type": "chrome",
-      "url": "http://localhost:3000",
-      "webRoot": "${workspaceFolder}/.next/server",
+      "webRoot": "${workspaceFolder}"
     },
     {
-      "type": "node",
+      "name": "start server",
+      "type": "node-terminal",
       "request": "launch",
-      "name": "Launch Program",
+      "command": "yarn dev",
+      "presentation": {
+        "hidden": false,
+        "group": "browser",
+        "order": 4
+      },
       "skipFiles": [
-        "<node_internals>/**"
+        "${workspaceFolder}/node_modules/**/*.js",
+        "<node_internals>/**",
       ],
-      "program": "${workspaceFolder}/src/components/home/TOC.tsx",
-      "outFiles": [
-        "${workspaceFolder}/**/*.js"
-      ]
+    },
+    // Only works if start without any open instances of Chrome and will close
+    // all open instances of Chrome when stopping debugging
+    {
+      "name": "launch chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:3000",
+      "webRoot": "${workspaceFolder}",
+      "userDataDir": false,
+      "runtimeArgs": [
+        "--profile-directory=Profile 8"
+      ],
+      "presentation": {
+        "hidden": false,
+        "group": "browser",
+        "order": 5
+      },
+      "skipFiles": [
+        "${workspaceFolder}/node_modules/**/*.js",
+        "<node_internals>/**",
+      ],
+    },
+    {
+      "name": "launch server + browser",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "yarn dev",
+      "serverReadyAction": {
+        "pattern": "(http://127.0.0.1:3000)",
+        "uriFormat": "%s",
+        "action": "debugWithChrome"
+      },
+      "skipFiles": [
+        "${workspaceFolder}/node_modules/**/*.js",
+        "<node_internals>/**",
+      ],
+      "presentation": {
+        "hidden": false,
+        "order": 1,
+        "group": "1"
+      },
+    },
+    {
+      "name": "full stack",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "yarn dev",
+      "serverReadyAction": {
+        "pattern": ".+, url: (https?://.+)",
+        "uriFormat": "%s",
+        "action": "debugWithChrome"
+      },
+      "skipFiles": [
+        "${workspaceFolder}/node_modules/**/*.js",
+        "<node_internals>/**",
+      ],
+      "presentation": {
+        "hidden": false,
+        "order": 2,
+        "group": "1"
+      },
+    }
+  ],
+  "compounds": [
+    {
+      "name": "server+browser",
+      "configurations": [
+        "launch chrome",
+        "start server"
+      ],
+      "stopAll": true,
+      "presentation": {
+        "hidden": false,
+        "group": "server+client",
+        "order": 2
+      },
+    },
+    {
+      "name": "server+browser-attach",
+      "configurations": [
+        "Attach to Chrome",
+        "start server"
+      ],
+      "stopAll": true,
+      "presentation": {
+        "hidden": false,
+        "group": "server+client",
+        "order": 3
+      },
     }
   ]
 }
