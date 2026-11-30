@@ -8,12 +8,10 @@ import Image, { StaticImageData } from "next/image";
 
 import { motion } from "framer-motion";
 
-import submitChoice from "@/actions/submitChoice";
-
 export interface KaptchaMeImgBtnProps {
   id: string;
-  width?: string;
-  height?: string;
+  width?: string | number;
+  height?: string | number;
   aspectRatio: number;
   formAction?: (event: SyntheticEvent<Element, Event>, data: any) => void;
   formID: string;
@@ -25,24 +23,6 @@ export interface KaptchaMeImgBtnProps {
 export const KaptchaMeImgBtn = forwardRef(
   (props: KaptchaMeImgBtnProps, ref) => {
     const { width, height, value, aspectRatio, id, src, top } = props;
-
-    const handleClick = (event: SyntheticEvent) => {
-      console.log();
-      console.log("MotionKaptchaMeImgBtn -> handleClick");
-      event.preventDefault();
-      // console.log(event.nativeEvent);
-      // console.log(event);
-      // console.log(event.currentTarget as HTMLElement);
-      console.log("id");
-      console.log(event.currentTarget.id);
-      console.log("calling formAction");
-      const btnEl = event.currentTarget as HTMLButtonElement;
-      console.log();
-      btnEl.form?.requestSubmit(event.currentTarget as HTMLElement);
-      console.log();
-      console.log("MotionKaptchaMeImgBtn -> handleClick");
-      console.log();
-    };
 
     return (
       <Box
@@ -64,8 +44,8 @@ export const KaptchaMeImgBtn = forwardRef(
             width: "100%",
             height: "100%",
           }}
-          onClick={handleClick}
           type="submit"
+          aria-label="Choose this racer"
         >
           <Box width="100%" height="100%" position="relative">
             {props.src && (
