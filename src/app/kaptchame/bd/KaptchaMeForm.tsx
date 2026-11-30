@@ -29,6 +29,9 @@ export interface IKaptchaMeFormProps {
   renderings: Renderings;
   imgSize: number;
   containerSize: IContainerSize;
+  ready: boolean;
+  onImageLoad: (index: string) => void;
+  onImageError: () => void;
 }
 
 export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
@@ -38,7 +41,7 @@ export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
   const { formID, renderings, containerSize, imgSize } = props;
 
   const formAction = async (formData: FormData) => {
-    if (isSubmitting) return;
+    if (!props.ready || isSubmitting) return;
 
     setIsSubmitting(true);
     try {
@@ -113,7 +116,11 @@ export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
       action={formAction}
       name={formID}
       aria-busy={isSubmitting}
-      sx={{ height: "100%", width: "100%" }}
+      sx={{
+        height: "100%",
+        width: "100%",
+        visibility: props.ready ? "visible" : "hidden",
+      }}
     >
       {Object.entries(renderings).map(([index, option]) =>
         option.img ? (
@@ -128,6 +135,9 @@ export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
             containerSize={containerSize}
             aspectRatio={100 / 68}
             delay={3}
+            ready={props.ready}
+            onImageLoad={() => props.onImageLoad(index)}
+            onImageError={props.onImageError}
           />
         ) : null,
       )}

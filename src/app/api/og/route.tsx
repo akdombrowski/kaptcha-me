@@ -1,17 +1,18 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import type { NextRequest } from 'next/server';
 import { ImageResponse } from 'next/og';
 import type { ReactElement } from 'react';
 
-export const runtime = 'edge';
-
-const interSemiBold = fetch(
-  new URL('./Inter-SemiBold.ttf', import.meta.url),
-).then((res) => res.arrayBuffer());
+export const runtime = 'nodejs';
 
 export async function GET(req: NextRequest): Promise<Response | ImageResponse> {
   try {
     const { searchParams } = new URL(req.url);
     const isLight = req.headers.get('Sec-CH-Prefers-Color-Scheme') === 'light';
+    const interSemiBold = await readFile(
+      join(process.cwd(), 'src/app/api/og/Inter-SemiBold.ttf'),
+    );
 
     const title = searchParams.has('title')
       ? searchParams.get('title')
@@ -56,7 +57,7 @@ export async function GET(req: NextRequest): Promise<Response | ImageResponse> {
         fonts: [
           {
             name: 'Inter',
-            data: await interSemiBold,
+            data: interSemiBold,
             style: 'normal',
             weight: 400,
           },

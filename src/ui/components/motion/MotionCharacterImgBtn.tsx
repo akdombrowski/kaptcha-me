@@ -35,6 +35,9 @@ export interface CharacterImgBtnProps extends MotionProps {
   formID: string;
   value: string;
   top: number;
+  ready: boolean;
+  onImageLoad: () => void;
+  onImageError: () => void;
 }
 
 /**
@@ -74,6 +77,7 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
     return 50 + (total / 6) * 140;
   });
   const direction = useRef(1);
+  const startedAt = useRef<number | null>(null);
 
   const getDims = () => {
     let imgWidth, imgHeight;
@@ -96,7 +100,12 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
   useAnimationFrame((elapsed, delta) => {
     const left = -imgWidth;
     const right = containerSize.width;
-    if (elapsed < delay * 1000 || right <= 0) {
+    if (props.ready) startedAt.current ??= elapsed;
+    if (
+      startedAt.current === null ||
+      elapsed - startedAt.current < delay * 1000 ||
+      right <= 0
+    ) {
       x.set(left);
       return;
     }
@@ -122,6 +131,9 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
       src={src}
       value={value}
       top={top}
+      disabled={!props.ready}
+      onImageLoad={props.onImageLoad}
+      onImageError={props.onImageError}
       style={{ x, scaleX }}
       aspectRatio={aspectRatio}
       whileHover={{

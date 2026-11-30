@@ -18,6 +18,9 @@ export interface KaptchaMeImgBtnProps {
   src: string | StaticImageData;
   value: string;
   top: number;
+  disabled: boolean;
+  onImageLoad: () => void;
+  onImageError: () => void;
 }
 
 export const KaptchaMeImgBtn = forwardRef(
@@ -45,6 +48,7 @@ export const KaptchaMeImgBtn = forwardRef(
             height: "100%",
           }}
           type="submit"
+          disabled={props.disabled}
           aria-label="Choose this racer"
         >
           <Box width="100%" height="100%" position="relative">
@@ -54,7 +58,9 @@ export const KaptchaMeImgBtn = forwardRef(
                 alt="kaptcha-me option"
                 sizes="35vw"
                 quality={100}
-                priority={false}
+                loading="eager"
+                onLoad={props.onImageLoad}
+                onError={props.onImageError}
                 fill
                 style={{
                   objectFit: "contain",

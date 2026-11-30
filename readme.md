@@ -82,6 +82,22 @@ pnpm dev
 
 Then open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
+### Image loading diagnostics
+
+The countdown waits for the track and every racer image. If an image fails or
+loading takes more than 15 seconds, you can retry or start a new challenge.
+
+To view the last 50 attempts on the current browser and site origin, run this
+in the browser developer console:
+
+```js
+console.table(JSON.parse(localStorage.getItem("kaptcha:image-load-timings") ?? "[]"))
+```
+
+Each entry includes the outcome, total wait, and average, minimum, and maximum
+time for images that finished loading, in milliseconds. Failed and timed-out
+attempts also report how many images loaded. These timings stay in the browser.
+
 ## Scripts
 
 | Command               | Description                             |
