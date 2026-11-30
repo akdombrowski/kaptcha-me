@@ -11,7 +11,7 @@ import MotionCharacterImgBtn from "@/components/motion/MotionCharacterImgBtn";
 import Box from "@mui/material/Box";
 
 import type { IContainerSize } from "@/bd/BotDetection";
-import { Renderings } from "@/actions/customFunction";
+import type { Renderings } from "@/actions/customFunction";
 import submitChoice from "@/actions/submitChoice";
 
 export interface IKaptchaMeFormProps {

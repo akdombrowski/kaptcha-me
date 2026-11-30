@@ -1,4 +1,3 @@
-"use server";
 import "server-only";
 
 // const crypto = require("crypto");

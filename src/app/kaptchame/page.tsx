@@ -1,6 +1,3 @@
-import createChallenges, {
-  type GenerateChallengesRequestParams,
-} from "@/actions/customFunction";
 import { cookies } from "next/headers";
 
 import dynamic from "next/dynamic";

@@ -5,8 +5,9 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 
-import createChallenges from "@/actions/createChallenges";
-import type { GenerateChallengesRequestParams } from "@/actions/customFunction";
+import createChallenges, {
+  type GenerateChallengesRequestParams,
+} from "@/actions/customFunction";
 import redis from "@/utils/db/upstash";
 import { hashChallengeAnswer } from "@/utils/challengeSecurity";
 import { challengeRateLimit } from "@/utils/challengeRateLimit";
