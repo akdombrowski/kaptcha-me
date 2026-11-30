@@ -3,6 +3,9 @@
     "name": "Anthony Dombrowski"
   },
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "build": "next build",
     "dev": "next dev -H 127.0.0.1",
