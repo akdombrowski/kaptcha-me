@@ -68,7 +68,8 @@ KAPTCHA_ME_DB_KV_REST_API_TOKEN="your-upstash-rest-token"
 CHALLENGE_SECRET="a-random-secret-with-at-least-32-characters"
 ```
 
-You can generate a suitable challenge secret with:
+`CHALLENGE_SECRET` must be at least 32 characters. Generate 32 random bytes
+encoded as 44 Base64 characters, including padding:
 
 ```bash
 openssl rand -base64 32
