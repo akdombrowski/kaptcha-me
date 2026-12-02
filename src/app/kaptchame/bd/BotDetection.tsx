@@ -48,11 +48,18 @@ export interface IContainerSize {
 
 const IMAGE_TIMEOUT_MS = 15_000;
 const TIMINGS_KEY = "kaptcha:image-load-timings";
-const TRACK_IMAGE = "https://i.postimg.cc/DzjCwcwW/race-Track.webp";
 
 type LoadOutcome = "ready" | "error" | "timeout";
 
-export default function BotDetection({ imgSize }: { imgSize: number }) {
+export default function BotDetection({
+  imgSize,
+  themeSrc,
+  vertical,
+}: {
+  imgSize: number;
+  themeSrc: string;
+  vertical: boolean;
+}) {
   const [renderings, setRenderings] = useState<Renderings>();
   const [missing, setMissing] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -84,6 +91,8 @@ export default function BotDetection({ imgSize }: { imgSize: number }) {
     <ImageLoadAttempt
       key={attempt}
       imgSize={imgSize}
+      themeSrc={themeSrc}
+      vertical={vertical}
       renderings={renderings}
       retry={() => setAttempt((previous) => previous + 1)}
     />
@@ -92,10 +101,14 @@ export default function BotDetection({ imgSize }: { imgSize: number }) {
 
 function ImageLoadAttempt({
   imgSize,
+  themeSrc,
+  vertical,
   renderings,
   retry,
 }: {
   imgSize: number;
+  themeSrc: string;
+  vertical: boolean;
   renderings: Renderings;
   retry: () => void;
 }) {
@@ -190,7 +203,7 @@ function ImageLoadAttempt({
   const ready = outcome === "ready";
   return (
     <ThemedBGContainer
-      themeSrc={TRACK_IMAGE}
+      themeSrc={themeSrc}
       ref={containerRef}
       ready={ready}
       onImageLoad={() => onLoad("background")}
@@ -205,6 +218,7 @@ function ImageLoadAttempt({
         formID="formWrapperForBtns"
         renderings={renderings}
         imgSize={imgSize}
+        vertical={vertical}
         containerSize={containerSize}
         ready={ready}
         onImageLoad={(index) => onLoad(`option:${index}`)}

@@ -1,3 +1,15 @@
+const themeFiles = [
+  "racing",
+  "seeingDouble",
+  "ahhhhhh",
+  "bitwarden",
+  "anthroid",
+];
+const themeBackgrounds = themeFiles.map((theme) => {
+  const { bg } = require(`./public/kaptchame-links/${theme}.json`);
+  return new URL(bg);
+});
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   typedRoutes: true,
@@ -20,12 +32,7 @@ const nextConfig = {
   images: {
     qualities: [75, 100],
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "i.postimg.cc",
-        pathname: "/DzjCwcwW/race-Track.webp",
-        port: "",
-      },
+      ...themeBackgrounds,
       {
         protocol: "https",
         hostname: "i.ibb.co",
@@ -36,6 +43,12 @@ const nextConfig = {
         protocol: "https",
         hostname: "i.postimg.cc",
         pathname: "/*/katpcha-me-*.webp",
+        port: "",
+      },
+      {
+        protocol: "https",
+        hostname: "i.postimg.cc",
+        pathname: "/*/kaptcha-me-*.webp",
         port: "",
       },
     ],

@@ -11,6 +11,7 @@ import createChallenges, {
 import redis from "@/utils/db/upstash";
 import { hashChallengeAnswer } from "@/utils/challengeSecurity";
 import { challengeRateLimit } from "@/utils/challengeRateLimit";
+import { isGameTheme } from "@/utils/gameThemes";
 
 const CHALLENGE_TTL_SECONDS = 5 * 60;
 const SESSION_COOKIE = "kaptcha_session";
@@ -31,6 +32,11 @@ function gameSetup(value: FormDataEntryValue | null) {
 }
 
 export default async function loginFormSubmit(formData: FormData) {
+  const theme = formData.get("theme") ?? "racing";
+  if (!isGameTheme(theme)) {
+    return { ok: false, error: "Choose a valid theme." } as const;
+  }
+
   const error = await challengeRateLimit("create");
   if (error) return { ok: false, error } as const;
 
@@ -41,7 +47,7 @@ export default async function loginFormSubmit(formData: FormData) {
     numOptions,
     imgSize,
     imgSizeRacing: imgSize,
-    theme: "racing",
+    theme,
   };
   const challenge = await createChallenges(params);
   const sessionID = randomUUID();
@@ -67,6 +73,10 @@ export default async function loginFormSubmit(formData: FormData) {
     path: "/kaptchame",
   });
   cookieStore.set("imgSize", String(imgSize), {
+    ...commonCookieOptions,
+    path: "/kaptchame",
+  });
+  cookieStore.set("gameTheme", theme, {
     ...commonCookieOptions,
     path: "/kaptchame",
   });
