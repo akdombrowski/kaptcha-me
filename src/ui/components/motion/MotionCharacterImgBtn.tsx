@@ -1,7 +1,7 @@
 import "client-only";
 
 // react
-import { useRef, useState } from "react";
+import { useRef } from "react";
 // kaptcha-me
 import MotionKaptchaMeImgBtn from "@/components/motion/MotionKaptchaMeImgBtn";
 // framer-motion
@@ -35,6 +35,7 @@ export interface CharacterImgBtnProps extends MotionProps {
   formID: string;
   value: string;
   lane: number;
+  speed: number;
   ready: boolean;
   onImageLoad: () => void;
   onImageError: () => void;
@@ -69,14 +70,9 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
     formID,
     value,
     lane,
+    speed,
     vertical = false,
   } = props;
-  const [speed] = useState(() => {
-    // Six independent draws make a bounded, roughly bell-shaped spread.
-    let total = 0;
-    for (let i = 0; i < 6; i++) total += Math.random();
-    return 50 + (total / 6) * 140;
-  });
   const direction = useRef(1);
   const startedAt = useRef<number | null>(null);
 

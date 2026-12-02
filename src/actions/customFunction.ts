@@ -512,12 +512,11 @@ const getImgToUseAtPos = (
   immediateRight,
   immediateLeft,
 ) => {
-  const rndChanceToUseOhImg = floorRND(chanceForOh);
-
   if (
+    chanceForOh > 0 &&
     position !== immediateRight &&
     position !== immediateLeft &&
-    rndChanceToUseOhImg === 0
+    floorRND(chanceForOh) === 0
   ) {
     const rndOhIndex = floorRND(ohs.length);
     image = ohs[rndOhIndex];
@@ -554,12 +553,11 @@ const getImgToUseAtPosHorizontal = (
   immediateRight,
   immediateLeft,
 ) => {
-  const rndChanceToUseOhImg = floorRND(chanceForOh);
-
   if (
+    chanceForOh > 0 &&
     position !== immediateRight &&
     position !== immediateLeft &&
-    rndChanceToUseOhImg === 0
+    floorRND(chanceForOh) === 0
   ) {
     const rndOhIndex = floorRND(ohs.length);
     image = ohs[rndOhIndex];
@@ -758,14 +756,13 @@ const combineCodesAndPosArrayAndImgs = (
   theme,
 ) => {
   // init
-  let renderings = {};
+  let renderings: Renderings = {};
   const initRND = floorRND(numOfMes);
   const initCode = codes[initRND];
   const initPos = claimedPosArr[initRND];
 
-  // inverse of percentage chance (percentage chance will be equal to 1 over
-  // this number) for having another "oh" image show up
-  let chanceForOh = 10;
+  const isEasy = numOfMes <= 3;
+  const chanceForOh = isEasy ? 10 : 0;
 
   // img options
   const imgOptions = getImgOptions(theme);
@@ -824,9 +821,32 @@ const combineCodesAndPosArrayAndImgs = (
     );
   }
 
-  // const renderingsString = JSON.stringify(renderings);
+  if (!isEasy) {
+    const { ohs } = imgOptions;
+    const answerImage = renderings[initRND].img;
+    const alternatives = [...new Set(ohs)].filter((img) => img !== answerImage);
+    const decoys = Object.values(renderings).filter(({ value }) => value !== initCode);
+    const before = Math.max(
+      -1,
+      ...decoys.filter(({ pos }) => pos < initPos).map(({ pos }) => pos),
+    );
+    const after = Math.min(
+      100,
+      ...decoys.filter(({ pos }) => pos > initPos).map(({ pos }) => pos),
+    );
+    // Keep the directional hints nearest the answer whenever space permits.
+    const candidates = [
+      ...shuffleArray(decoys.filter(({ pos }) => pos < before || pos > after)),
+      ...shuffleArray(decoys.filter(({ pos }) => pos >= before && pos <= after)),
+    ];
+    const minExtras = numOfMes >= 20 ? 2 : 1;
+    const maxExtras = Math.min(alternatives.length, candidates.length - 2);
+    const extraCount = minExtras + floorRND(maxExtras - minExtras + 1);
+    alternatives.slice(0, extraCount).forEach((img, index) => {
+      candidates[index].img = img;
+    });
+  }
 
-  // return { code: initCode, renderings: renderingsString };
   return { code: initCode, renderings: renderings };
 };
 

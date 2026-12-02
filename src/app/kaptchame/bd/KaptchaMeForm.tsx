@@ -40,6 +40,20 @@ export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
   const { formID, renderings, containerSize, imgSize } = props;
+  const [speeds] = useState(() => {
+    const count = Object.values(renderings).filter(
+      (option) => option.img,
+    ).length;
+    // Space speeds evenly, then shuffle so the speed gives no clue about the lane or answer.
+    const slots = Array.from({ length: count }, (_, index) =>
+      count === 1 ? 180 : 60 + (240 * index) / (count - 1),
+    );
+    for (let index = slots.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [slots[index], slots[other]] = [slots[other], slots[index]];
+    }
+    return slots;
+  });
 
   const formAction = async (formData: FormData) => {
     if (!props.ready || isSubmitting) return;
@@ -123,8 +137,9 @@ export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
         visibility: props.ready ? "visible" : "hidden",
       }}
     >
-      {Object.entries(renderings).map(([index, option]) =>
-        option.img ? (
+      {Object.entries(renderings)
+        .filter(([, option]) => option.img)
+        .map(([index, option], speedIndex) => (
           <MotionCharacterImgBtn
             key={option.value}
             id={`optionBtn-${index}`}
@@ -133,6 +148,7 @@ export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
             src={option.img}
             value={option.value}
             lane={option.pos}
+            speed={speeds[speedIndex]}
             vertical={props.vertical}
             containerSize={containerSize}
             aspectRatio={100 / 68}
@@ -141,8 +157,7 @@ export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
             onImageLoad={() => props.onImageLoad(index)}
             onImageError={props.onImageError}
           />
-        ) : null,
-      )}
+        ))}
       {isSubmitting && (
         <Stack
           role="status"
