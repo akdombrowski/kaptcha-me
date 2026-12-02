@@ -31,12 +31,13 @@ export default function LoginPage() {
         container
         justifyContent="center"
         alignItems="center"
-        height="100vh"
+        minHeight="100dvh"
+        py={2}
       >
-        <Grid size={2} />
+        <Grid size={{ xs: 0, md: 2 }} />
         <Grid size={{ xs: 0, md: 2 }} />
 
-        <Grid size={{ xs: 7, md: 5, lg: 4 }} display="flex" alignItems="center">
+        <Grid size={{ xs: 12, sm: 8, md: 5, lg: 4 }} display="flex" alignItems="center">
           <LoginForm />
         </Grid>
         <Grid size={{ xs: 0, md: 3, lg: 4 }} />

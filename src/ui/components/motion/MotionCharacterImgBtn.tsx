@@ -34,7 +34,7 @@ export interface CharacterImgBtnProps extends MotionProps {
   aspectRatio: number;
   formID: string;
   value: string;
-  top: number;
+  lane: number;
   ready: boolean;
   onImageLoad: () => void;
   onImageError: () => void;
@@ -68,7 +68,8 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
     containerSize,
     formID,
     value,
-    top,
+    lane,
+    vertical = false,
   } = props;
   const [speed] = useState(() => {
     // Six independent draws make a bounded, roughly bell-shaped spread.
@@ -94,32 +95,32 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
     return { imgWidth, imgHeight };
   };
   const { imgWidth, imgHeight } = getDims();
-  const x = useMotionValue(-imgWidth);
+  const start = vertical ? -imgHeight : -imgWidth;
+  const end = vertical ? containerSize.height : containerSize.width;
+  const position = useMotionValue(start);
   const scaleX = useMotionValue(1);
 
   useAnimationFrame((elapsed, delta) => {
-    const left = -imgWidth;
-    const right = containerSize.width;
     if (props.ready) startedAt.current ??= elapsed;
     if (
       startedAt.current === null ||
       elapsed - startedAt.current < delay * 1000 ||
-      right <= 0
+      end <= 0
     ) {
-      x.set(left);
+      position.set(start);
       return;
     }
 
     // Move in CSS pixels per second. Resizing only changes the turn points.
     const step = (speed * delta) / 1000;
-    const current = Math.max(left, Math.min(right, x.get()));
+    const current = Math.max(start, Math.min(end, position.get()));
     let next = current + step * direction.current;
-    if (next >= right || next <= left) {
-      direction.current = next >= right ? -1 : 1;
-      scaleX.set(direction.current);
-      next = Math.max(left, Math.min(right, next));
+    if (next >= end || next <= start) {
+      direction.current = next >= end ? -1 : 1;
+      if (!vertical) scaleX.set(direction.current);
+      next = Math.max(start, Math.min(end, next));
     }
-    x.set(next);
+    position.set(next);
   });
 
   return (
@@ -130,20 +131,19 @@ export function MotionCharacterImgBtn(props: CharacterImgBtnProps) {
       height={imgHeight}
       src={src}
       value={value}
-      top={top}
+      lane={lane}
+      vertical={vertical}
       disabled={!props.ready}
       onImageLoad={props.onImageLoad}
       onImageError={props.onImageError}
-      style={{ x, scaleX }}
+      style={vertical ? { y: position } : { x: position, scaleX }}
       aspectRatio={aspectRatio}
       whileHover={{
         scale: 3,
-        translateY: 0,
         transition: { duration: 0.1 },
       }}
       whileTap={{
         scale: 10,
-        translateY: 0,
         transition: { duration: 0.01 },
       }}
       exit={{ scale: 1000, transition: { duration: 0.1 } }}

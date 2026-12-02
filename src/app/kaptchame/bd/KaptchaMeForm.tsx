@@ -28,6 +28,7 @@ export interface IKaptchaMeFormProps {
   children?: ReactNode;
   renderings: Renderings;
   imgSize: number;
+  vertical: boolean;
   containerSize: IContainerSize;
   ready: boolean;
   onImageLoad: (index: string) => void;
@@ -131,7 +132,8 @@ export default function KaptchaMeForm(props: IKaptchaMeFormProps) {
             height={imgSize}
             src={option.img}
             value={option.value}
-            top={option.pos}
+            lane={option.pos}
+            vertical={props.vertical}
             containerSize={containerSize}
             aspectRatio={100 / 68}
             delay={3}

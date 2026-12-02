@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import type { SyntheticEvent } from "react";
+import type { CSSProperties, SyntheticEvent } from "react";
 
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
@@ -17,7 +17,9 @@ export interface KaptchaMeImgBtnProps {
   formID: string;
   src: string | StaticImageData;
   value: string;
-  top: number;
+  lane: number;
+  vertical: boolean;
+  style?: CSSProperties;
   disabled: boolean;
   onImageLoad: () => void;
   onImageError: () => void;
@@ -25,7 +27,7 @@ export interface KaptchaMeImgBtnProps {
 
 export const KaptchaMeImgBtn = forwardRef(
   (props: KaptchaMeImgBtnProps, ref) => {
-    const { width, height, value, aspectRatio, id, src, top } = props;
+    const { value, lane, vertical } = props;
 
     return (
       <Box
@@ -36,7 +38,12 @@ export const KaptchaMeImgBtn = forwardRef(
         width={props?.width}
         height={props?.height}
         position="absolute"
-        sx={{ aspectRatio: props.aspectRatio, top: `${top}%` }}
+        style={props.style}
+        sx={{
+          aspectRatio: props.aspectRatio,
+          top: vertical ? 0 : `${lane}%`,
+          left: vertical ? `${lane}%` : undefined,
+        }}
       >
         <ButtonBase
           id={props.id}
@@ -49,7 +56,7 @@ export const KaptchaMeImgBtn = forwardRef(
           }}
           type="submit"
           disabled={props.disabled}
-          aria-label="Choose this racer"
+          aria-label={vertical ? "Choose this character" : "Choose this racer"}
         >
           <Box width="100%" height="100%" position="relative">
             {props.src && (

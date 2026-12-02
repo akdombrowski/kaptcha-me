@@ -11,12 +11,14 @@ import Typography from "@mui/material/Typography";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Avatar from "@mui/material/Avatar";
 import Paper from "@mui/material/Paper";
+import Image from "next/image";
 import { useTheme, alpha } from "@mui/material/styles";
 
 import DifficultySlider from "@/components/Login/DifficultySlider";
 
 import loginFormSubmit from "@/actions/loginFormSubmit";
 import { useRouter } from "next/navigation";
+import { gameThemes } from "@/utils/gameThemes";
 
 export default function LoginForm(props) {
   const [error, setError] = useState("");
@@ -85,6 +87,87 @@ export default function LoginForm(props) {
             Bot challenge
           </Typography>
         </Stack>
+        <Box
+          component="fieldset"
+          sx={{ m: 0, mt: 2, p: 0, minWidth: 0, border: 0 }}
+        >
+          <Typography component="legend" variant="subtitle1" sx={{ mb: 1 }}>
+            Choose a theme
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "repeat(2, minmax(0, 1fr))",
+                sm: "repeat(3, minmax(0, 1fr))",
+              },
+              gap: 1,
+            }}
+          >
+            {Object.entries(gameThemes).map(([id, { label, bg }]) => (
+              <Box
+                key={id}
+                component="label"
+                sx={{
+                  position: "relative",
+                  cursor: "pointer",
+                  "& input": { position: "absolute", opacity: 0 },
+                  "& input:checked + span": {
+                    borderColor: "primary.main",
+                    bgcolor: "action.selected",
+                  },
+                  "& input:focus-visible + span": {
+                    outline: "2px solid",
+                    outlineOffset: 2,
+                  },
+                }}
+              >
+                <input
+                  type="radio"
+                  name="theme"
+                  value={id}
+                  defaultChecked={id === "racing"}
+                />
+                <Box
+                  component="span"
+                  sx={{
+                    display: "block",
+                    overflow: "hidden",
+                    textAlign: "center",
+                    border: "2px solid",
+                    borderColor: "divider",
+                    borderRadius: 1,
+                  }}
+                >
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "block",
+                      position: "relative",
+                      aspectRatio: "16 / 9",
+                      bgcolor: "action.hover",
+                    }}
+                  >
+                    <Image
+                      src={bg}
+                      alt=""
+                      fill
+                      sizes="(max-width: 600px) 45vw, 180px"
+                      style={{ objectFit: "cover" }}
+                    />
+                  </Box>
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    sx={{ display: "block", py: 0.5 }}
+                  >
+                    {label}
+                  </Typography>
+                </Box>
+              </Box>
+            ))}
+          </Box>
+        </Box>
         <Box mt={1}>
           <DifficultySlider formID="loginForm" />
         </Box>
