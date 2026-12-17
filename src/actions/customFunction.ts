@@ -33,7 +33,6 @@ export interface Renderings {
   [key: string | number]: { value: string; pos: number; img: string };
 }
 
-
 /**
  * Return a random integer between 0 and the provided max value (exclusive of
  *  max value).
@@ -725,7 +724,13 @@ const characterSets = {
   seeingDouble,
   ahhhhhh,
   anthroid,
-  bitwarden: { me: bitwarden.pointBW, a: bitwarden.pointBW_R, b: bitwarden.pointBW_L },
+  // The Bitwarden asset suffixes describe which side of the target they belong
+  // on, rather than the direction their arrows point.
+  bitwarden: {
+    me: bitwarden.pointBW,
+    a: bitwarden.pointBW_L,
+    b: bitwarden.pointBW_R,
+  },
 };
 
 const getImgOptions = (theme: GameTheme) => {
@@ -825,7 +830,9 @@ const combineCodesAndPosArrayAndImgs = (
     const { ohs } = imgOptions;
     const answerImage = renderings[initRND].img;
     const alternatives = [...new Set(ohs)].filter((img) => img !== answerImage);
-    const decoys = Object.values(renderings).filter(({ value }) => value !== initCode);
+    const decoys = Object.values(renderings).filter(
+      ({ value }) => value !== initCode,
+    );
     const before = Math.max(
       -1,
       ...decoys.filter(({ pos }) => pos < initPos).map(({ pos }) => pos),
@@ -837,7 +844,9 @@ const combineCodesAndPosArrayAndImgs = (
     // Keep the directional hints nearest the answer whenever space permits.
     const candidates = [
       ...shuffleArray(decoys.filter(({ pos }) => pos < before || pos > after)),
-      ...shuffleArray(decoys.filter(({ pos }) => pos >= before && pos <= after)),
+      ...shuffleArray(
+        decoys.filter(({ pos }) => pos >= before && pos <= after),
+      ),
     ];
     const minExtras = numOfMes >= 20 ? 2 : 1;
     const maxExtras = Math.min(alternatives.length, candidates.length - 2);

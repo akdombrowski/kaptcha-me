@@ -9,6 +9,7 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import Avatar from "@mui/material/Avatar";
 import Paper from "@mui/material/Paper";
 import Image from "next/image";
@@ -115,6 +116,13 @@ export default function LoginForm(props) {
                   "& input:checked + span": {
                     borderColor: "primary.main",
                     bgcolor: "action.selected",
+                    boxShadow: (theme) =>
+                      `0 0 0 2px ${theme.palette.primary.main}, 0 0 18px ${alpha(theme.palette.primary.main, 0.45)}`,
+                    transform: "translateY(-2px)",
+                  },
+                  "& input:checked + span .theme-selectedIndicator": {
+                    opacity: 1,
+                    transform: "translateY(0)",
                   },
                   "& input:focus-visible + span": {
                     outline: "2px solid",
@@ -137,6 +145,13 @@ export default function LoginForm(props) {
                     border: "2px solid",
                     borderColor: "divider",
                     borderRadius: 1,
+                    transition: (theme) =>
+                      theme.transitions.create([
+                        "background-color",
+                        "border-color",
+                        "box-shadow",
+                        "transform",
+                      ]),
                   }}
                 >
                   <Box
@@ -155,6 +170,33 @@ export default function LoginForm(props) {
                       sizes="(max-width: 600px) 45vw, 180px"
                       style={{ objectFit: "cover" }}
                     />
+                    <Box
+                      className="theme-selectedIndicator"
+                      component="span"
+                      sx={{
+                        position: "absolute",
+                        top: 6,
+                        right: 6,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 0.5,
+                        px: 0.75,
+                        py: 0.25,
+                        color: "primary.contrastText",
+                        bgcolor: "primary.main",
+                        borderRadius: 10,
+                        fontSize: "0.7rem",
+                        fontWeight: 700,
+                        lineHeight: 1,
+                        opacity: 0,
+                        transform: "translateY(-4px)",
+                        transition: (theme) =>
+                          theme.transitions.create(["opacity", "transform"]),
+                      }}
+                    >
+                      <CheckCircleIcon sx={{ fontSize: 15 }} />
+                      Selected
+                    </Box>
                   </Box>
                   <Typography
                     component="span"
