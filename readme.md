@@ -35,8 +35,7 @@ The name is a play on **“capture me”** and **“CAPTCHA.”**
   Challenge creation and verification are rate-limited.
 
 A pass means the player picked the expected photo. Randomization and one-time
-codes help prevent replay, but a lucky guess or a bot that learns the visual
-pattern can also pass. Treat kaptcha-me as an experimental CAPTCHA.
+codes help prevent replay, but a lucky guess can also pass. Treat kaptcha-me as an experimental CAPTCHA.
 
 ## Built with
 
@@ -92,7 +91,9 @@ To view the last 50 attempts on the current browser and site origin, run this
 in the browser developer console:
 
 ```js
-console.table(JSON.parse(localStorage.getItem("kaptcha:image-load-timings") ?? "[]"))
+console.table(
+  JSON.parse(localStorage.getItem("kaptcha:image-load-timings") ?? "[]"),
+);
 ```
 
 Each entry includes the outcome, total wait, and average, minimum, and maximum
