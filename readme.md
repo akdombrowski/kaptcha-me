@@ -14,7 +14,7 @@ The name plays on **"capture me"** and **"CAPTCHA."**
 
 ## Why I built it
 
-When I was the developer experience PM at Ping Identity, I wanted to learn
+When I was the developer experience PM, I wanted to learn
 a new low-code identity tool the way a developer would, by building something
 with it. Meanwhile, I kept getting stuck picking buses out of tiny squares.
 
