@@ -1,26 +1,47 @@
 # kaptcha-me
 
-> A CAPTCHA where the only question is: which me is the right me?
+> Bot detection for humans
+
+Does that tiny corner of a motorcycle count? By the third grid of crosswalks,
+I'd rather just be a bot.
+
+**kaptcha-me** turns the image CAPTCHA into a race. A handful of photos of me
+zip across the screen. **Which me is the right me?**
 
 ![kaptcha-me](public/recaptcha-katpchame.webp)
 
-**kaptcha-me** is an alternative take on the familiar visual CAPTCHA. Instead
-of presenting a 3×3 grid and asking someone to identify traffic lights,
-crosswalks, or motorcycles, it presents a collection of pictures of me and
-asks the user to select the “right” one.
+The name plays on **"capture me"** and **"CAPTCHA."**
 
-Which one is right? That’s the human riddle.
+## Why I built it
 
-The name is a play on **“capture me”** and **“CAPTCHA.”**
+When I was the developer experience PM, I wanted to learn
+a new low-code identity tool the way a developer would, by building something
+with it. Meanwhile, I kept getting stuck picking buses out of tiny squares.
+
+That gave me a project. Could I make a CAPTCHA people would actually want
+to play? And if I put a few impostors in the race, would people consistently
+pick the same version of me?
+
+That second question is the experiment. Each round has an answer the server
+expects. Whether people agree on that answer is something I want to measure.
 
 ## How it works
 
-1. Choose a difficulty level.
-2. Start a challenge. The app draws from a pool of slightly modified photos
-   and randomizes the selection and placement for each round.
-3. Watch the pictures race across the screen.
-4. Pick the right me. The browser submits the code attached to your selection,
-   and the server checks whether it matches the expected answer for that round.
+1. Choose a difficulty level and a theme. Try Racing, Seeing Double,
+   Ahhhhhh, Bitwarden, or Anthroid.
+2. Start a challenge. The app draws from slightly altered versions of my photos
+   and shuffles the starting positions.
+3. Watch the race. Speeds are shuffled too, so picking the fastest racer
+   won't give you an edge.
+4. Click the right me. The server checks the code attached to your selection
+   against the answer for that round.
+
+## Roadmap
+
+- Give players finer control over racer speed and support custom themes.
+- Reduce the wait for images before the countdown starts.
+- Measure how often players solve a challenge.
+- Provide an API so developers can embed a challenge in their own apps.
 
 ## Security precautions
 
@@ -115,3 +136,11 @@ attempts also report how many images loaded. These timings stay in the browser.
 The project is ready to deploy on Vercel. Configure the three environment
 variables listed above in the deployment environment, then build with
 `pnpm build`.
+
+## Portfolio demo
+
+The standalone racing round in `public/kaptcha-demo` is served at `/demo`.
+It uses three sprites from the racing theme and checks the choice locally.
+It issues no verification proof and needs no third-party cookies. Only the
+portfolio origins can frame this route in production. The other routes
+retain their framing restrictions.

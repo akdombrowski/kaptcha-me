@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 48" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#55baeb"/><stop offset=".86" stop-color="#b4ecf1"/>
+    </linearGradient>
+    <g id="cloud">
+      <path fill="#fffcf0" d="M0 9h5V6h6V3h3V0h10v3h4v2h5v3h6v3H0z"/>
+      <path fill="#d8f3ff" d="M7 9h9V7h6V4h5v2h4v3h5v2H7z"/>
+    </g>
+    <g id="peak">
+      <path fill="#5a96c3" d="M0 29h4v-3h6v-4h5v-3h5v-4h4v-4h4V8h4V5h4V2h5V0h6v3h4v4h4v4h4v3h4v3h4v4h4v3h6v4h8v6H0z"/>
+      <path fill="#367eae" d="M38 23h5v-5h4v-7h-3V8h-3V3h6v2h3v3h4v4h4v3h4v3h4v4h4v3h6v4h8v5H29v-6h9z"/>
+      <path fill="#f5f7e9" d="M23 16v-1h1v-4h4V8h4V5h4V2h5V0h6v3h4v4h4v4h4v3h-5v-2h-4v-2h-4v4h-3v3h-3v-5h-3V9h-3v3h-4v2h-3v2z"/>
+    </g>
+    <g id="pine">
+      <path fill="#115461" d="M6 0h2v4h2v4h2v2h-2v2h2v3h2v3H8v3H6v-3H0v-3h2v-3h2v-2H2V8h2V4h2z"/>
+      <path fill="#248471" d="M6 1h1v5H6v3H3V8h1V4h2zm0 9h2v2H6v3H4v2H1v-2h1v-3h2v-2z"/>
+    </g>
+    <g id="grove">
+      <use href="#pine" x="0" y="3"/>
+      <use href="#pine" x="9" y="-2"/>
+      <use href="#pine" x="16" y="5"/>
+      <use href="#pine" x="24"/>
+    </g>
+    <pattern id="rail" width="20" height="5" patternUnits="userSpaceOnUse">
+      <path fill="#425465" d="M0 0h20v3H0zM1 3h2v2H1z"/>
+      <path fill="#d5decd" d="M0 0h20v1H0z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h320v48H0z"/>
+  <circle fill="#ffdc77" cx="232" cy="20" r="12"/>
+  <use href="#cloud" x="5" y="10"/>
+  <use href="#cloud" x="86" y="4"/>
+  <use href="#cloud" x="199" y="13"/>
+  <use href="#cloud" x="292" y="6"/>
+  <path fill="#7bb9d4" d="M0 25l28-9 42 12 28-10 34 10 39-19 50 23 32-16 67 14v18H0z"/>
+  <use href="#peak" x="4" y="15"/>
+  <use href="#peak" x="133" y="11"/>
+  <use href="#peak" x="231" y="14"/>
+  <path fill="#2a948d" d="M0 23h12v2h10v3h13v3h30v-3h14v-3h12v-2h10v-2h14v3h10v3h13v3h19v3h42v-3h11v-2h14v-2h13v-2h19v4h9v4h24v-5h31v21H0z"/>
+  <path fill="#0c6564" d="M0 27h21v5h7v2h6v-3h8v-3h10v5h17v-3h7v4h15v3h27v-3h8v-3h9v-3h7v2h8v-4h8v4h15v5h20v-4h8v-3h7v3h4v4h28v-3h15v-4h12v2h19v-4h34v22H0z"/>
+  <use href="#grove" x="-5" y="23"/>
+  <use href="#grove" x="47" y="29"/>
+  <use href="#grove" x="121" y="26"/>
+  <use href="#grove" x="179" y="29"/>
+  <use href="#grove" x="267" y="26"/>
+  <use href="#grove" x="295" y="21"/>
+  <path fill="#7cb450" d="M0 38h320v10H0z"/>
+  <path fill="#b7d964" d="M0 44h320v2H0z"/>
+  <path fill="url(#rail)" d="M0 40h320v5H0z"/>
+</svg>
