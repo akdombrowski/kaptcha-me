@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>kaptcha-me · Racing demo</title>
+    <link rel="stylesheet" href="/kaptcha-demo/race.css" />
+    <script defer src="/kaptcha-demo/race.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Interactive demo</h1>
+        <button id="motion" aria-label="Pause motion" title="Pause motion">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="pause" d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            <path id="play" d="M6 4v16l14-8z" />
+          </svg>
+        </button>
+        <button id="restart" aria-label="New round" title="New round">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 4v6h6M3 10a9 9 0 1 1 1 7"
+            />
+          </svg>
+        </button>
+      </header>
+      <div
+        id="scene"
+        role="group"
+        aria-label="Choose one of three racers"
+        aria-describedby="prompt"
+      >
+        <div id="track">
+          <div class="lane">
+            <button class="kart"><img alt="" draggable="false" /></button>
+          </div>
+          <div class="lane">
+            <button class="kart"><img alt="" draggable="false" /></button>
+          </div>
+          <div class="lane">
+            <button class="kart"><img alt="" draggable="false" /></button>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <p role="status" id="prompt"></p>
+        <button id="again" hidden>Play again</button>
+      </footer>
+    </main>
+  </body>
+</html>

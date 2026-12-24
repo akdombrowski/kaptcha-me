@@ -13,6 +13,9 @@ const themeBackgrounds = themeFiles.map((theme) => {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   typedRoutes: true,
+  async rewrites() {
+    return [{ source: "/demo", destination: "/kaptcha-demo/index.html" }];
+  },
   async headers() {
     return [
       {
@@ -20,10 +23,26 @@ const nextConfig = {
         headers: [
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+      {
+        source: "/((?!demo$).*)",
+        headers: [{ key: "X-Frame-Options", value: "DENY" }],
+      },
+      {
+        source: "/demo",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors https://akdombrowski.com https://www.akdombrowski.com" +
+              (process.env.NODE_ENV === "development"
+                ? " http://127.0.0.1:* http://localhost:*"
+                : ""),
           },
         ],
       },
